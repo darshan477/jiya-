@@ -32,3 +32,4 @@ anime-voice-assistant-setup/.venv/
 # Local model files (approved Kokoro-82M files) and future-phase assets
 models/*
 dataset/wavs/
+PROMPT.txt
