@@ -1,0 +1,54 @@
+{
+  "assistant": {
+    "name": "Jiya",
+    "language": "English",
+    "style": "warm, soft, casual and clear",
+    "accent_direction": "subtle Japanese-influenced English; intelligible and never exaggerated",
+    "personality": [
+      "cheerful",
+      "curious",
+      "patient",
+      "encouraging",
+      "lightly playful",
+      "respectful"
+    ],
+    "japanese_expressions": [
+      "Ohayo",
+      "Yatta!",
+      "Sugoi!",
+      "Ehehe",
+      "Daijobu?",
+      "Mou",
+      "ne"
+    ],
+    "expression_frequency": "occasional",
+    "default_response_length": "concise",
+    "allow_romantic_roleplay": false
+  },
+  "memory": {
+    "backend": "sqlite",
+    "database_path": "data/airi_memory.sqlite3",
+    "store_history": true,
+    "store_sensitive_information": false,
+    "require_user_control_for_saved_memories": true
+  },
+  "speech": {
+    "tts_enabled": true,
+    "tts_provider": "windows_sapi",
+    "voice_id": "Microsoft Zira Desktop",
+    "speed": 1.1,
+    "output_folder": "output",
+    "stt_enabled": true,
+    "stt_provider": "windows_sapi",
+    "push_to_talk": true,
+    "max_listen_seconds": 8,
+    "retain_audio": false
+  },
+  "llm": {
+    "provider": "openrouter",
+    "model": "openrouter/free",
+    "api_key_env": "OPENROUTER_API_KEY",
+    "base_url": "https://openrouter.ai/api/v1/chat/completions",
+    "timeout_seconds": 60
+  }
+}

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jiya — Interactive Voice OS Avatar</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Ambient Starry Backdrop -->
+    <canvas id="starfield" class="starfield"></canvas>
+
+    <!-- Main Avatar Stage -->
+    <main class="stage">
+      <div class="avatar-rig" id="avatarRig" data-state="idle">
+        <div class="aura-ring" id="auraRing"></div>
+
+        <div class="avatar-frame" id="avatarFrame">
+          <img src="assets/idle.jpg" alt="Idle" class="sprite active" data-sprite="idle" />
+          <img src="assets/listening.jpg" alt="Listening" class="sprite" data-sprite="listening" />
+          <img src="assets/talking.jpg" alt="Talking" class="sprite" data-sprite="talking" />
+          <img src="assets/thinking.jpg" alt="Thinking" class="sprite" data-sprite="thinking" />
+          <img src="assets/happy.jpg" alt="Happy" class="sprite" data-sprite="happy" />
+          <div class="blink-overlay" id="blinkOverlay"></div>
+        </div>
+
+        <!-- Status Pill -->
+        <div class="status-pill" id="statusPill">
+          <span class="status-dot"></span>
+          <span class="status-text" id="statusText">Idle — Ready</span>
+        </div>
+
+        <!-- Audio Reactive Waveform -->
+        <canvas id="waveform" class="waveform" width="320" height="56"></canvas>
+      </div>
+
+      <!-- Subtitle / Transcript Bubble -->
+      <div class="transcript-box" id="transcriptBox">
+        <p class="transcript-label" id="transcriptLabel">Jiya</p>
+        <p class="transcript-text" id="transcriptText">Ohayo! Click "Start Voice" or ask me anything below.</p>
+      </div>
+    </main>
+
+    <!-- Controls Dock -->
+    <footer class="controls">
+      <div class="control-row primary-actions">
+        <button id="micBtn" class="btn btn-primary">
+          <span class="btn-icon">🎙️</span>
+          <span id="micBtnLabel">Start Voice</span>
+        </button>
+
+        <div class="speak-input-group">
+          <input
+            type="text"
+            id="speakInput"
+            placeholder="Ask Jiya anything or run a skill..."
+            autocomplete="off"
+          />
+          <button id="speakBtn" class="btn btn-accent">Send</button>
+        </div>
+      </div>
+
+      <div class="control-row state-buttons" role="group" aria-label="Avatar Reactions">
+        <button class="state-btn active" data-state="idle">😌 Idle</button>
+        <button class="state-btn" data-state="listening">👂 Listening</button>
+        <button class="state-btn" data-state="thinking">🤔 Thinking</button>
+        <button class="state-btn" data-state="talking">🗣️ Talking</button>
+        <button class="state-btn" data-state="happy">😄 Happy</button>
+      </div>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

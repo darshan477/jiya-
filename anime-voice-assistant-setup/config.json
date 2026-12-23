@@ -1,0 +1,22 @@
+{
+  "api_url": "http://127.0.0.1:9880/tts",
+  "text_lang": "en",
+  "prompt_lang": "en",
+  "ref_audio_path": "voices/soft_anime_ref.wav",
+  "prompt_text_file": "voices/soft_anime_ref.txt",
+  "text_split_method": "cut5",
+  "media_type": "wav",
+  "streaming_mode": false,
+  "top_k": 10,
+  "top_p": 0.85,
+  "temperature": 0.7,
+  "speed_factor": 0.95,
+  "fragment_interval": 0.35,
+  "repetition_penalty": 1.35,
+  "kokoro_fallback": {
+    "english_soft_voice": "af_heart",
+    "english_breathy_voice": "af_nicole",
+    "japanese_voice": "jf_alpha",
+    "speed": 0.95
+  }
+}

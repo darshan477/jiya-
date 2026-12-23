@@ -1,0 +1,5 @@
+# Phase 2 uses the Python standard library only.
+# No third-party packages are required. No TTS models, speech-recognition
+# stacks, PyTorch, CUDA, or local-LLM dependencies are downloaded in Phase 2.
+# Local voice output uses the built-in Windows SAPI5 voices through PowerShell
+# System.Speech (see TTS_OPTIONS.md).
