@@ -1,6 +1,12 @@
 # Jiya — Local Voice OS & Desktop AI Companion
 
-A lightweight, privacy-first Windows voice assistant built with the **Python standard library** (`tkinter` desktop GUI, local HTTP Web Avatar UI, SQLite memory, push-to-talk speech input, and local/cloud AI support).
+<p align="center">
+  <img src="web/assets/jiya-banner.jpg" alt="Jiya anime companion banner" width="900">
+</p>
+
+**Jiya is a privacy-first, local voice companion for Windows with a desktop GUI, web avatar, and terminal interface.**
+
+It supports natural text chat, push-to-talk voice input, local or cloud AI providers, SQLite memory, customizable persona settings, built-in system skills, timers, clipboard controls, screenshots, and local text-to-speech. Jiya can run completely offline in Demo mode and keeps conversations, memories, and audio on your computer.
 
 ---
 
@@ -30,26 +36,105 @@ A lightweight, privacy-first Windows voice assistant built with the **Python sta
 
 ## Quick Start (Windows)
 
-### 1. Prerequisites
-- **Windows 10/11** with **Python 3.10+** (3.12 / 3.13 recommended).
-- Optional (already included in most setups for reactive GUI sprites & screenshots):
-  ```powershell
-  pip install pillow
-  ```
+### 1. Install Python
 
-### 2. Optional: Connect an AI Model
-- **OpenRouter (Cloud, Free Tier):**
-  1. Get a key at [openrouter.ai/keys](https://openrouter.ai/keys).
-  2. Double-click **`CHANGE_KEY.bat`** (or run `python -X utf8 jiya.py --key`) and paste your key at the hidden prompt. It saves locally to `.env` (ignored by Git).
-- **Ollama (100% Offline):**
-  1. Install [Ollama](https://ollama.com) and run `ollama pull llama3.2:1b`.
-  2. Set `"provider": "ollama"` and `"model": "llama3.2:1b"` under `"llm"` in `config/assistant.json`.
-- **No Key:** Jiya automatically runs in **Local Demo Mode** with all built-in skills enabled.
+Install **Python 3.10 or newer** from [python.org](https://www.python.org/downloads/).
+During installation, enable **Add Python to PATH**.
 
-### 3. Launch Jiya
-- **Desktop GUI (Recommended):** Double-click **`START.bat`** (or run `python -X utf8 jiya.py --gui`).
-- **Web Avatar GUI:** Double-click **`WEB_GUI.bat`** (or run `python -X utf8 jiya.py --web`) and open `http://127.0.0.1:8080`.
-- **Terminal CLI:** Double-click **`TERMINAL.bat`** (or run `python -X utf8 jiya.py --terminal`).
+Open Command Prompt and verify it:
+
+```bat
+py -3 --version
+```
+
+### 2. Download Jiya
+
+Clone the repository with Git:
+
+```bat
+git clone https://github.com/darshan477/jiya-.git
+cd jiya-
+```
+
+If you already downloaded Jiya as a ZIP, extract it and open Command Prompt inside
+the extracted `jiya-` folder. That folder must contain `jiya.py`, `START.bat`,
+`WEB_GUI.bat`, and `requirements.txt`.
+
+### 3. Create the local environment
+
+From the repository folder:
+
+```bat
+py -3 -m venv .venv
+.venv\Scripts\activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+python -m pip install pillow
+python jiya.py --doctor
+```
+
+The Pillow package adds optional desktop avatar screenshot support. Jiya can run
+without it, but the Pillow check above ensures the desktop GUI is fully supported.
+
+### 4. Choose a provider
+
+Jiya starts in **Local Demo Mode** if no API key is configured.
+
+To enable OpenRouter:
+
+1. Create a key at [openrouter.ai/keys](https://openrouter.ai/keys).
+2. Double-click `CHANGE_KEY.bat`, or run:
+
+   ```bat
+   python jiya.py --key
+   ```
+
+3. Enter the key at the hidden prompt. It is saved only to the local `.env` file.
+
+To use Ollama:
+
+1. Install [Ollama](https://ollama.com).
+2. Run `ollama pull llama3.2:1b`.
+3. Set `"provider": "ollama"` and `"model": "llama3.2:1b"` in `config/assistant.json`.
+
+### 5. Start Jiya
+
+Keep the virtual environment activated, then choose one interface:
+
+**Desktop GUI**
+
+```bat
+python jiya.py --gui
+```
+
+Or double-click `START.bat`.
+
+**Web Avatar**
+
+```bat
+python jiya.py --web
+```
+
+Or double-click `WEB_GUI.bat`. It opens at `http://127.0.0.1:8080`.
+
+**Terminal**
+
+```bat
+python jiya.py --terminal
+```
+
+Or double-click `TERMINAL.bat`.
+
+### 6. Start Jiya again later
+
+Open Command Prompt in the Jiya folder:
+
+```bat
+.venv\Scripts\activate
+python jiya.py --gui
+```
+
+Stop Jiya with `/exit` in the terminal or close the GUI/window.
 
 ---
 

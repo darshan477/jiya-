@@ -47,8 +47,12 @@ def make_handler(assistant: Assistant, web_root: Path):
             self.send_header("Content-Type", content_type)
             self.send_header("Content-Length", str(len(body)))
             self.send_header("Cache-Control", "no-store")
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.send_header("Referrer-Policy", "no-referrer")
+            self.send_header("X-Frame-Options", "DENY")
             self.end_headers()
-            self.wfile.write(body)
+            if self.command != "HEAD":
+                self.wfile.write(body)
 
         def _send_json(self, status: int, payload: dict) -> None:
             self._send_bytes(status, "application/json; charset=utf-8", _json_bytes(payload))
@@ -71,6 +75,16 @@ def make_handler(assistant: Assistant, web_root: Path):
 
         def do_GET(self) -> None:
             path = urlsplit(self.path).path
+            if path == "/api/health":
+                self._send_json(
+                    HTTPStatus.OK,
+                    {
+                        "status": "ok",
+                        "name": assistant.name,
+                        "provider": assistant.provider.display_name,
+                    },
+                )
+                return
             if path == "/api/status":
                 speech = assistant.speech.status()
                 self._send_json(
@@ -218,6 +232,7 @@ class JiyaWebServer:
 def run_web(
     assistant: Assistant,
     *,
+    host: str = "127.0.0.1",
     port: int = 8080,
     open_browser: bool = True,
     output: Callable[[str], None] = print,
@@ -229,7 +244,7 @@ def run_web(
         error_output(f"Web Avatar files were not found in {web_root}.")
         return 1
 
-    server = JiyaWebServer(assistant, port=port, web_root=web_root)
+    server = JiyaWebServer(assistant, host=host, port=port, web_root=web_root)
     output(f"{assistant.name} Web Avatar GUI running at {server.url}")
     output(f"Provider: {assistant.provider.display_name}")
     output("Press Ctrl+C in this window to stop the server.")

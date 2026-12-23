@@ -67,6 +67,11 @@ class WebServerTests(unittest.TestCase):
         self.assertIn(caught.exception.code, (403, 404))
 
     def test_status_chat_and_tts_endpoints(self):
+        with urllib.request.urlopen(self.server.url + "api/health", timeout=5) as resp:
+            health = json.loads(resp.read().decode("utf-8"))
+        self.assertEqual(health["status"], "ok")
+        self.assertEqual(health["name"], "Jiya")
+
         with urllib.request.urlopen(self.server.url + "api/status", timeout=5) as resp:
             status = json.loads(resp.read().decode("utf-8"))
         self.assertEqual(status["name"], "Jiya")

@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jiya-assistant"
+version = "3.0.0"
+description = "Privacy-first local voice OS and desktop AI companion"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+  {name = "Darshan"}
+]
+dependencies = []
+
+[project.scripts]
+jiya = "app.cli:main"
+
+[tool.setuptools]
+packages = ["app", "app.speech"]

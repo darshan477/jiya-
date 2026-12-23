@@ -67,6 +67,11 @@ def _build_parser() -> argparse.ArgumentParser:
         help="Port for --web (default: 8080).",
     )
     parser.add_argument(
+        "--host",
+        default="127.0.0.1",
+        help="Network interface for --web (default: 127.0.0.1).",
+    )
+    parser.add_argument(
         "--doctor",
         action="store_true",
         help="Run a non-destructive system health check and exit.",
@@ -366,6 +371,7 @@ def main(
 
         return run_web(
             assistant,
+            host=args.host,
             port=args.port,
             output=output if output is not None else print,
             error_output=_default_error_output,

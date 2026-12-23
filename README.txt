@@ -1,8 +1,11 @@
 JIYA - PHASE 2 TEXT + LOCAL VOICE ASSISTANT (WINDOWS)
 
-This is the Phase 2 build of Jiya: a reliable local text assistant with a
-configurable persona, SQLite memory/history, privacy filtering, a clearly
-labelled Demo mode, and configurable local voice output.
+Jiya is a privacy-first, local voice companion for Windows with a desktop GUI,
+web avatar, and terminal interface. It supports natural text chat, push-to-talk
+voice input, local or cloud AI providers, SQLite memory, customizable persona
+settings, timers, screenshots, clipboard controls, built-in system skills, and
+local text-to-speech. It can run completely offline in Demo mode and keeps
+conversations, memories, and audio on your computer.
 
 Phase 2 originally added local text-to-speech using the Windows SAPI5 voices
 already installed on this PC. After the user approved a voice upgrade, Jiya's
@@ -33,22 +36,44 @@ WHAT IS NEW IN PHASE 2
 
 HOW TO RUN
 
-1. Open the Jiya project folder (the folder containing jiya.py).
-2. Double-click START.bat, or double-click TERMINAL.bat.
-3. Type a message and press Enter. Normal chat replies are shown as text and
-   spoken locally when TTS is enabled. Type /help for commands, /exit to quit.
+1. Install Python 3.10 or newer and enable "Add Python to PATH".
+2. Clone Jiya with Git:
 
-Command Prompt alternative:
+       git clone https://github.com/darshan477/jiya-.git
+       cd jiya-
 
-    cd /d "C:\Users\darshan j\Downloads\Jiya\Jiya"
-    "%LOCALAPPDATA%\Programs\Python\Python313\python.exe" -X utf8 jiya.py
+   If you already downloaded Jiya as a ZIP, extract it and open Command Prompt
+   inside the extracted jiya- folder.
 
-Python 3.12 is also supported on this PC. If your Python is elsewhere, use
-that python.exe instead. No packages need to be installed into your main
-Python. The approved Kokoro voice runtime is already installed in
-anime-voice-assistant-setup/.venv (Python 3.12) and its model files are in
-models/kokoro; if those are removed, Jiya falls back to text or you can switch
-tts_provider to "windows_sapi" (see KOKORO_VOICE.md).
+3. Create and activate a virtual environment:
+
+       py -3 -m venv .venv
+       .venv\Scripts\activate
+       python -m pip install --upgrade pip
+       python -m pip install -r requirements.txt
+       python -m pip install pillow
+
+4. Run the health check:
+
+       python jiya.py --doctor
+
+5. Start Jiya:
+
+       Desktop GUI:  python jiya.py --gui
+                     or double-click START.bat
+       Web Avatar:   python jiya.py --web
+                     or double-click WEB_GUI.bat
+                     open http://127.0.0.1:8080
+       Terminal:     python jiya.py --terminal
+                     or double-click TERMINAL.bat
+
+To start Jiya again later, open the project folder, activate .venv, and run
+one of the commands above.
+
+If no API key is configured, Jiya starts in Local Demo Mode. To connect
+OpenRouter, double-click CHANGE_KEY.bat or run:
+
+       python jiya.py --key
 
 You can also run:  python -m app
 
