@@ -10,18 +10,18 @@ conversations, memories, and audio on your computer.
 Phase 2 originally added local text-to-speech using the Windows SAPI5 voices
 already installed on this PC. After the user approved a voice upgrade, Jiya's
 active voice became the open Kokoro-82M model running locally on CPU through
-an isolated ONNX runtime, with the sweet, lively "af_heart" preset at speed
-1.1. The main app still uses the Python standard library; the approved Kokoro
+an isolated ONNX runtime, with the warm, conversational "af_heart" preset at
+speed 1.0. The main app still uses the Python standard library; the Kokoro
 packages live only in anime-voice-assistant-setup/.venv and the model files in
-models/kokoro (see KOKORO_VOICE.md). There is still no microphone input,
-speech-to-text, GUI, or custom-trained voice. Text chat keeps working even if
-audio is unavailable.
+models/kokoro (see KOKORO_VOICE.md). Push-to-talk speech input, a desktop GUI,
+and a web avatar are also available. Jiya does not include a custom-trained or
+cloned voice. Text chat keeps working even if audio is unavailable.
 
 WHAT IS NEW IN PHASE 2
 - A TTS adapter boundary (app/speech/) lets voice engines be changed without
   rewriting the assistant, memory, or CLI.
 - Replies are spoken locally. The active preset is Kokoro-82M voice
-  "af_heart" (bright, warm, lively at speed 1.1; not a cloned anime character
+  "af_heart" (bright, warm, conversational at speed 1.0; not a cloned anime character
   voice). The built-in Windows SAPI5 voice ("Microsoft Zira Desktop") remains
   available as an offline alternative. No audio is sent to a provider.
 - Voice engine, voice ID, speed, output folder, and audio retention are
@@ -105,7 +105,7 @@ Current speech settings in config/assistant.json:
     "tts_enabled": true
     "tts_provider": "kokoro"
     "voice_id": "af_heart"
-    "speed": 1.1
+    "speed": 1.0
     "output_folder": "output"
     "stt_enabled": true
     "stt_provider": "windows_sapi"
@@ -126,8 +126,8 @@ How to configure voice output:
   Windows voice name such as "Microsoft Zira Desktop" or "Microsoft David
   Desktop"; blank uses the Windows default. If the configured voice is
   missing, Jiya lists the available voices and falls back to text-only.
-- speed: 0.5 to 2.0. Kokoro uses it as a speaking-rate multiplier (1.1 is
-  slightly faster and livelier than normal); SAPI maps it to its -10..+10 Rate.
+- speed: 0.5 to 2.0. Kokoro uses it as a speaking-rate multiplier (1.0 is
+  normal conversational speed); SAPI maps it to its -10..+10 Rate.
 - output_folder: a folder relative to the project folder (default "output").
   It must stay inside the project folder.
 - retain_audio: false by default. A temporary WAV is made in output_folder,
@@ -154,7 +154,8 @@ Kokoro voice details and setup are recorded in KOKORO_VOICE.md:
   OPENROUTER_API_KEY is removed from that worker's environment. No audio or
   text is sent online by TTS.
 - The first installed preset "af_nicole" (slow/breathy) was replaced after
-  listening feedback with the brighter, quicker "af_heart" at speed 1.1.
+  listening feedback with the brighter, quicker "af_heart", now configured at
+  normal conversational speed 1.0.
   Candidate WAVs for comparison are in output/voice_candidates/ (Git-ignored).
 
 Local versus online, and voice ownership:
@@ -304,7 +305,7 @@ Phase 1 and Phase 2 decisions:
   *.before_phase2.bak (ignored by Git).
 - After Phase 2, the user approved installing the local Kokoro-82M ONNX voice.
   The first preset "af_nicole" was replaced with the sweeter, more active
-  "af_heart" at speed 1.1 after listening feedback. Backups of files edited
+  "af_heart" at speed 1.0 after listening feedback. Backups of files edited
   for that change are saved as *.before_kokoro.bak (ignored by Git).
   Microphone/STT remained off and no voice cloning occurred.
 

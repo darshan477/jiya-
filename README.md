@@ -25,7 +25,7 @@ It supports natural text chat, push-to-talk voice input, local or cloud AI provi
   - **Ollama** (`ollama` provider) — 100% offline local models (e.g. `llama3.2:1b`).
   - **Local Demo Mode** — works out-of-the-box with no API key; all built-in skills work offline.
 - **Speech I/O**
-  - **Voice Output (TTS)**: Instant local **Windows SAPI5** (`Microsoft Zira Desktop`, default) or **Kokoro-82M** ONNX (`af_heart`).
+  - **Voice Output (TTS)**: Local **Kokoro-82M** ONNX neural voice (`af_heart`, warm and conversational) or built-in Windows SAPI5.
   - **Voice Input (STT)**: Push-to-talk via **Windows SAPI5** (`F2` in GUI or `/listen` in CLI). No background listening; audio is never saved to disk.
 - **Privacy & Safety**
   - Local SQLite memory & history (`data/airi_memory.sqlite3`) with confirmation prompts before deletions.
@@ -75,6 +75,27 @@ python jiya.py --doctor
 
 The Pillow package adds optional desktop avatar screenshot support. Jiya can run
 without it, but the Pillow check above ensures the desktop GUI is fully supported.
+
+Jiya is configured to use Kokoro for natural local speech. Install its runtime
+and model from the repository root before using voice output. This downloads
+about 350 MB of model files and keeps speech generation on your computer:
+
+```bat
+py -3.12 -m venv anime-voice-assistant-setup\.venv
+anime-voice-assistant-setup\.venv\Scripts\python.exe -m pip install kokoro-onnx==0.6.1
+mkdir models\kokoro
+curl.exe -L -o models\kokoro\kokoro-v1.0.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/kokoro-v1.0.onnx
+curl.exe -L -o models\kokoro\voices-v1.0.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/voices-v1.0.bin
+python jiya.py --doctor
+```
+
+The Kokoro runtime uses Python 3.12 in its own virtual environment; the main
+assistant continues to use your regular environment.
+
+If you skip the download, text chat still works, but Kokoro speech is
+unavailable. To use the built-in Windows voice instead, set
+`"tts_provider": "windows_sapi"` in `config/assistant.json`. Kokoro `af_heart`
+is an independent preset and does not imitate OpenAI's Sky voice.
 
 ### 4. Choose a provider
 

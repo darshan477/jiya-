@@ -23,7 +23,7 @@ STATUS AFTER SEPARATE KOKORO APPROVAL (2026-12-23)
     (official kokoro-onnx release, SHA256 verified).
   - Jiya integration: `../app/speech/tts_kokoro.py` and
     `../app/speech/kokoro_worker.py`.
-  - Active voice in `../config/assistant.json`: `af_heart` at speed 1.1
+  - Active voice in `../config/assistant.json`: `af_heart` at speed 1.0
     (selected after the first preset `af_nicole` was disliked for being too
     slow/breathy). This is a built-in Kokoro preset, not an anime-character
     clone and not a custom-trained Jiya voice.

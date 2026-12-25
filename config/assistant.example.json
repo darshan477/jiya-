@@ -36,7 +36,7 @@
     "tts_enabled": true,
     "tts_provider": "kokoro",
     "voice_id": "af_heart",
-    "speed": 1.1,
+    "speed": 1.0,
     "output_folder": "output",
     "stt_enabled": true,
     "stt_provider": "windows_sapi",

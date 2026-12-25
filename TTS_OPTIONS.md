@@ -1,12 +1,10 @@
 # Phase 2 TTS Options, Licence Review, and Decision
 
-> **POST-PHASE-2 UPDATE (2026-12-23):** After explicit user approval, a local
-> Kokoro-82M ONNX voice was added as provider `kokoro`. The first preset
-> `af_nicole` was replaced after listening feedback with `af_heart` at speed
-> 1.1. See `KOKORO_VOICE.md` for installed files, hashes, licences, measured
-> speed, and tests. The sections below remain the Phase 2 research/decision
-> record for the built-in Windows SAPI5 voice, which is still available as
-> `windows_sapi`.
+> **CURRENT DEFAULT:** Jiya now uses the local Kokoro-82M ONNX voice
+> `af_heart` at natural speaking rate 1.0. It is an independent preset, not a
+> copy of OpenAI's Sky voice. See `KOKORO_VOICE.md` for runtime/model setup,
+> hashes, licences, and tests. The sections below are the historical Phase 2
+> research/decision record; Windows SAPI5 remains available as `windows_sapi`.
 
 Checked on 2026-12-23 for the Jiya Windows assistant. This document records
 why Phase 2 uses the built-in Windows voice and why nothing was downloaded.

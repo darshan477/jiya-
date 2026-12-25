@@ -34,9 +34,9 @@
   },
   "speech": {
     "tts_enabled": true,
-    "tts_provider": "windows_sapi",
-    "voice_id": "Microsoft Zira Desktop",
-    "speed": 1.1,
+    "tts_provider": "kokoro",
+    "voice_id": "af_heart",
+    "speed": 1.0,
     "output_folder": "output",
     "stt_enabled": true,
     "stt_provider": "windows_sapi",

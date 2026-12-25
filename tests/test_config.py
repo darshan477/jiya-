@@ -26,9 +26,9 @@ class ConfigTests(unittest.TestCase):
         self.assertEqual(config.memory.database_path, (Path.cwd() / "data" / "airi_memory.sqlite3").resolve())
         self.assertFalse(config.memory.store_sensitive_information)
         self.assertTrue(config.speech.tts_enabled)
-        self.assertEqual(config.speech.tts_provider, "windows_sapi")
-        self.assertEqual(config.speech.voice_id, "Microsoft Zira Desktop")
-        self.assertEqual(config.speech.speed, 1.1)
+        self.assertEqual(config.speech.tts_provider, "kokoro")
+        self.assertEqual(config.speech.voice_id, "af_heart")
+        self.assertEqual(config.speech.speed, 1.0)
         self.assertEqual(
             config.speech.output_folder, (Path.cwd() / "output").resolve()
         )

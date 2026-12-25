@@ -1,7 +1,8 @@
-# Jiya Soft Voice: Kokoro-82M (`af_heart`)
+# Jiya Natural Voice: Kokoro-82M (`af_heart`)
 
-Updated 2026-12-23. This document records the optional Kokoro voice added to
-Jiya **after Phase 2 and after the user approved the download/install**.
+Updated 2026-12-25. Kokoro is now Jiya's configured default voice. `af_heart`
+is an independent preset selected for a warm, natural conversational sound; it
+does not copy or clone OpenAI's Sky voice.
 
 ## Voice revision after listening feedback
 
@@ -9,10 +10,12 @@ The first preset tried was `af_nicole` at speed `0.95` (slow, breathy). The
 user did not like it and asked for a **more active and sweeter** voice, so the
 active choice is now:
 
-- **`af_heart`** at speed **`1.1`** - highest-graded Kokoro American English
-  female preset (grade A), bright, warm, lively and sweet.
+- **`af_heart`** at speed **`1.0`** - highest-graded Kokoro American English
+  female preset (grade A), bright, warm, lively and sweet. The default 1.0
+  rate keeps the delivery conversational rather than artificially sped up.
 - Comparison at the same speed (`1.10`) on the same test sentence (generated
-  locally, saved in the Git-ignored `output/voice_candidates/`):
+  locally before the default-rate adjustment, saved in the Git-ignored
+  `output/voice_candidates/`):
 
   | Voice | Audio length | Median pitch | Brightness (spectral centroid) | Grade |
   | --- | --- | --- | --- | --- |
@@ -33,7 +36,7 @@ active choice is now:
   "tts_enabled": true,
   "tts_provider": "kokoro",
   "voice_id": "af_heart",
-  "speed": 1.1,
+  "speed": 1.0,
   "output_folder": "output",
   "retain_audio": false
   ```
@@ -54,16 +57,18 @@ active choice is now:
 - Backups of every edited file are saved beside it as `*.before_kokoro.bak`
   (ignored by Git).
 
-The original Phase 2 Windows SAPI5 voice is still available. No microphone,
-speech recognition, voice cloning, or Phase 3 work was added.
+The original Phase 2 Windows SAPI5 voice is still available as an alternative.
+This voice change does not add voice cloning or a custom-trained voice.
 
 ## Voice and honesty
 
 - `af_heart` is a built-in female preset tagged warm/gentle in the official
   `VOICES.md` (overall grade A). It is not a cloned anime character, not a
-  custom-trained Jiya/Airi voice, and does not imitate a real person.
+  custom-trained Jiya/Airi voice, and does not imitate OpenAI's Sky voice or
+  any other specific person.
 - Other built-in English presets already in the downloaded voices file:
   - `af_heart` - warm/gentle, overall grade A; bright and lively at speed 1.1
+    (the active config uses normal conversational speed 1.0)
   - `af_bella` - expressive/projected, overall grade A-; louder alternative
   - `af_nicole` - soft/breathy, overall grade B-; the slower preset tried first
   - `af_sky` - light/younger tone, overall grade C-
@@ -151,7 +156,8 @@ Notes:
 ## Configuration and fallback
 
 - Use Kokoro preset: `"tts_provider": "kokoro"`, `"voice_id": "af_heart"` (or
-  another name from the voices list), `"speed": 1.1` (0.5-2.0 allowed).
+  another name from the voices list), `"speed": 1.0` by default (0.5-2.0
+  allowed).
 - Use built-in Windows voice instead:
   `"tts_provider": "windows_sapi"`, `"voice_id": "Microsoft Zira Desktop"`,
   `"speed": 1.0`.
